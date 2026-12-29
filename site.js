@@ -278,17 +278,26 @@ import {
       return;
     }
 
-    // The editorial is printed in Traditional Chinese in both interface languages.
-    card.lang = "zh-Hant";
+    // The supplied English edition belongs only to its matching published foreword.
+    const english = document.getElementById("foreword-" + article.slug + "-en");
     const title = node("h3");
-    title.textContent = titleZh;
+    if (english) appendLangSpans(title, titleZh, english.dataset.title);
+    else title.textContent = titleZh;
     const text = node("div", "foreword-text");
+    text.lang = "zh-Hant";
     for (const part of print.text.split(/\n\n+/)) {
       const paragraph = node("p");
       paragraph.textContent = part;
       text.append(paragraph);
     }
     card.append(title, text);
+    if (english) {
+      text.classList.add("lang-zh");
+      const translation = node("div", "foreword-text lang-en");
+      translation.lang = "en";
+      translation.append(english.content.cloneNode(true));
+      card.append(translation);
+    }
   }
 
   // Editorial notes are separate from the authors' abstracts. Only a published
@@ -341,12 +350,7 @@ import {
     const authorZh = article.authorZh || article.authorEn || "";
     const authorEn = article.authorEn || article.authorZh || "";
 
-    const meta = node("div", "article-heading");
-    meta.append(localized("span", { zh: categoryZh, en: categoryEn }, "article-meta"));
-    if (print?.firstPage) {
-      const range = print.firstPage + "–" + print.lastPage;
-      meta.append(localized("span", { zh: "第 " + range + " 页", en: "pp. " + range }, "article-pages"));
-    }
+    const meta = localized("div", { zh: categoryZh, en: categoryEn }, "article-meta");
 
     const title = document.createElement("h3");
     appendLangSpans(title, titleZh, titleEn);
