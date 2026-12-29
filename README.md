@@ -1,127 +1,26 @@
-# ICHING_CIVI
+# 《易經與文明》期刊网
 
-这个项目现在已经接入了 Cloudflare Worker + KV 的结构，用来保存并展示期刊文章元数据。
+[创刊号中文预览](https://zhenghuashi174-ai.github.io/ICHING_CIVI/latest-articles.html?lang=zh) · [English preview](https://zhenghuashi174-ai.github.io/ICHING_CIVI/latest-articles.html)
 
-## 现在的结构
+网站源码在 `codex/journal-inaugural-issue`。独立 GitHub Pages 预览由 `codex/website-preview` 提供。正式站的配置与数据独立管理。
 
-- `src/index.ts`
-  Cloudflare Worker 入口。负责：
-  - 提供 `/api/articles` 接口
-  - 读写 `ICHING_KV`
-  - 继续托管当前静态网站页面
-- `wrangler.jsonc`
-  Cloudflare 部署配置
-- `latest-articles.html`
-  改成从 `/api/articles` 动态读取文章列表
+## 创刊号
 
-## 你要做的 Cloudflare 配置
+“最新文章”按卷内顺序展示创刊词、目录和 12 篇正文。目录保留印刷题名、作者与起始页。卡片展示各篇原稿的题名、署名、页码和已提供的摘要。中英文界面共用每一篇的原版 PDF。过刊浏览由独立的归档状态控制。
 
-### 1. 找到 KV Namespace ID
+## 网站开发
 
-你已经创建了 KV，名称是 `ICHING_KV`。
-现在去 Cloudflare Dashboard 里复制它的 **Namespace ID**，然后把 `wrangler.jsonc` 里的：
+使用 Node.js 24。在项目根目录运行以下命令。
 
-```json
-"id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+```sh
+node --test tests/content-client-resume.test.mjs
+node scripts/build-assets.mjs
 ```
 
-替换成你的真实 ID。
+构建在 `.wrangler/public` 生成五个页面、样式表和两个脚本。`src/index.ts` 通过只读 `CONTENT` 服务获取公开内容和文件。运行这个版本需要单独配置内容服务。仓库中的 `wrangler.jsonc` 未绑定正式资源。根目录的旧文章清单和论文目录仅作历史材料，构建不会复制它们。
 
-### 2. 安装并登录 Wrangler
+## 生成独立预览
 
-如果你本机还没有安装：
+在本机已启动公开内容预览的情况下，运行 `node scripts/build-pages.mjs 15 14`。两个参数分别是已核对的内容版本和预期条目总数。工具只从本机 8017 端口的公开接口读取指定版本，检查卷次、顺序、文件和重复项，生成独立目录 `.wrangler/pages-15`。同名目录存在时会停止。
 
-```bash
-npm install -g wrangler
-wrangler login
-```
-
-### 3. 设置后台写入密钥
-
-这个项目把新增/删除文章接口保护起来了，必须带管理员 token 才能写入：
-
-```bash
-wrangler secret put ADMIN_TOKEN
-```
-
-执行后输入你自己设置的一串密码，例如：
-
-```text
-iching-admin-2026
-```
-
-### 4. 本地预览
-
-```bash
-wrangler dev
-```
-
-这里已经把 KV 绑定设成了 `remote: true`，所以你本地预览时读取的就是 Cloudflare 上那一个真实的 `ICHING_KV`。
-
-打开本地地址后：
-
-- 首页和其他静态页面会继续显示
-- `latest-articles.html` 会请求 `/api/articles`
-- 如果 KV 里还没有数据，会显示“暂未发布正式文章”
-
-### 5. 部署到 Cloudflare
-
-```bash
-wrangler deploy
-```
-
-部署后，把你的自定义域名绑定到这个 Worker 即可。
-
-## API 用法
-
-### 读取文章列表
-
-```bash
-curl https://你的域名/api/articles
-```
-
-### 新增一篇文章
-
-```bash
-curl -X POST https://你的域名/api/articles \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer 你的ADMIN_TOKEN" \
-  --data '{
-    "slug": "silk-manuscript-zhouyi",
-    "categoryZh": "文本研究",
-    "categoryEn": "Textual Study",
-    "titleZh": "帛书《周易》异文与卦辞层次再检",
-    "titleEn": "Variants in the Silk Manuscript Zhouyi and the Layering of Hexagram Statements",
-    "authorZh": "张三",
-    "authorEn": "Zhang San",
-    "abstractZh": "从帛书材料与传世本对读入手，重新考察若干卦辞的层次关系与传抄路径。",
-    "abstractEn": "Re-examines selected hexagram statements by reading silk-manuscript evidence against received editions and tracing possible lines of transmission.",
-    "issueLabelZh": "创刊专题",
-    "issueLabelEn": "Founding Dossier",
-    "pdfUrl": "https://你的域名/papers/silk-manuscript-zhouyi.pdf",
-    "doiUrl": "https://doi.org/10.xxxx/example",
-    "publishedAt": "2026-04-11"
-  }'
-```
-
-### 删除文章
-
-```bash
-curl -X DELETE https://你的域名/api/articles/silk-manuscript-zhouyi \
-  -H "Authorization: Bearer 你的ADMIN_TOKEN"
-```
-
-## KV 里保存的内容
-
-当前实现把文章信息保存为两类 key：
-
-- `articles:index`
-  整个文章列表，用来让首页快速读取
-- `article:<slug>`
-  单篇文章详情
-
-## 重要说明
-
-- 现在这个 KV 更适合保存“文章元数据”，例如标题、作者、摘要、PDF 链接、DOI 链接。
-- 如果以后要保存论文文件本身，建议把 PDF 放到 Cloudflare R2，而不是直接塞进 KV。
-- 如果以后要做真正的投稿系统、审稿状态、作者后台、检索筛选，KV 会开始吃力，那时更适合换成 D1。
+静态预览可以直接从目录提供服务，无需管理接口。它使用专属的只读内容模块和相对文件路径，适配 GitHub Pages 的项目子目录。导出不触发发布。更新预览分支前请核对公开范围、文件清单、旧链接的保留状态及中英文显示效果。

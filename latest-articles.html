@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" translate="no">
+<html lang="en" translate="no" data-content-page="latest-articles" data-content-state="loading">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -20,19 +20,13 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="site.css?v=20261220-1" />
+    <link rel="stylesheet" href="site.css?v=20261229-1" />
   </head>
   <body
     data-title-zh="最新文章 | 易经与文明"
     data-title-en="Latest Articles | Journal of I Ching and Civilization"
   >
     <header class="site-header">
-      <div class="topline">
-        <div class="container">
-          <span class="lang-zh">同行評審學術期刊 · 易学研究、經典互證與文明比較</span>
-          <span class="lang-en">Peer-reviewed journal · I Ching studies, classical comparison, and civilizational dialogue</span>
-        </div>
-      </div>
       <div class="container nav-wrap">
         <a class="brand" href="index.html" aria-label="Journal Home">
           <span class="brand-mark" aria-hidden="true"><span></span><span class="broken"></span><span></span></span>
@@ -73,20 +67,12 @@
               <div class="section-tag"><span class="lang-zh">Volume 1</span><span class="lang-en">Volume 1</span></div>
               <h2 class="section-title"><span class="lang-zh">2026年第一卷</span><span class="lang-en">Volume 1 (2026)</span></h2>
             </div>
-            <p class="section-copy">
-              <span class="lang-zh">本栏持续发布《易经与文明》2026年第一卷最新刊发文章，提供题名、作者、摘要与正式访问入口。</span>
-              <span class="lang-en">This section presents the latest published articles in Volume 1 (2026) of the Journal of I Ching and Civilization, with titles, authors, abstracts, and formal access links.</span>
-            </p>
+            <div class="article-status" data-article-status aria-live="polite">
+              <span class="lang-zh">正在加载最新文章……</span>
+              <span class="lang-en">Loading latest articles...</span>
+            </div>
           </div>
-
-          <div class="article-status" data-article-status aria-live="polite">
-            <span class="lang-zh">正在加载最新文章……</span>
-            <span class="lang-en">Loading latest articles...</span>
-          </div>
-          <div
-            class="article-grid js-article-grid"
-            data-excluded-slugs="sun-and-yi tai-and-pi kan-and-li-hexagrams kun-hexagram"
-          ></div>
+          <div class="article-grid js-article-grid"></div>
         </div>
       </section>
     </main>
@@ -94,12 +80,12 @@
     <footer class="footer">
       <div class="container">
         <p class="footer-line">
-          <span class="lang-zh">© 2026 易经文明研究院</span>
-          <span class="lang-en">© 2026 I Ching Civilization Institute Limited</span>
+          <span class="lang-zh">© 2027 易经文明研究院</span>
+          <span class="lang-en">© 2027 I Ching Civilization Institute</span>
         </p>
       </div>
     </footer>
 
-    <script src="site.js?v=20261104-1"></script>
+    <script type="module" src="site.js?v=20261229-1"></script>
   </body>
 </html>
