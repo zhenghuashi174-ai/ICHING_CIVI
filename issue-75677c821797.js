@@ -1,6 +1,6 @@
 // Generated from a single public release by scripts/build-pages.mjs.
 const snapshot = {
-  "publicVersion": 15,
+  "publicVersion": 16,
   "articles": [
     {
       "slug": "inaugural-editorial",
@@ -787,7 +787,7 @@ const snapshot = {
                   "type": "list",
                   "ordered": false,
                   "items": [
-                    "本刊采用电子邮件投稿。请将稿件发送至：submission@ichingandcivilization.org",
+                    "本刊采用电子邮件投稿。请将稿件发送至：ichingciv@gmail.com",
                     "投稿时须提交论文正文（匿名处理，用于同行评审）以及作者信息单独文件。",
                     "作者信息文件应包括：姓名、工作单位、联系邮箱、简要学术简介（50–100字）。",
                     "邮件标题格式：投稿—作者姓名—论文标题。",
@@ -800,7 +800,7 @@ const snapshot = {
                   "type": "list",
                   "ordered": false,
                   "items": [
-                    "Manuscripts should be submitted by email to: submission@ichingandcivilization.org",
+                    "Manuscripts should be submitted by email to: ichingciv@gmail.com",
                     "Authors must include a complete anonymous manuscript file for peer review and a separate file containing author information.",
                     "The separate author-information file should include the full name, institutional affiliation, email address, and a brief biographical note (50–100 words).",
                     "The email subject line should follow the format: Submission – Author Name – Article Title.",
