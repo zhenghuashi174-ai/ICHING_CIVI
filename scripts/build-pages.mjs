@@ -84,7 +84,8 @@ const moduleText = [
 ].join("\n");
 const source = async name => (await readFile(new URL(name, root), "utf8")).replaceAll("\r\n", "\n");
 const client = "issue-" + digest(moduleText).slice(0, 12) + ".js";
-const js = (await source("site.js")).replace('"./content-client.js"', '"./' + client + '"');
+const js = (await source("site.js")).replace('"./content-client.js"', '"./' + client + '"')
+  + "\n" + await source("scripts/refresh-preview.js");
 assert(js.includes(client));
 const css = await source("site.css");
 files.set(client, moduleText);
@@ -92,13 +93,20 @@ files.set("site.js", js);
 files.set("site.css", css);
 files.set("hero-stars.webp", await readFile(new URL("hero-stars.webp", root)));
 files.set(".nojekyll", "");
-for (const name of ["index", "author-guidelines", "editorial-board", "latest-articles", "archives"]) {
-  let html = (await source(name + ".html"))
+const names = ["index", "author-guidelines", "editorial-board", "latest-articles", "archives"];
+const documents = await Promise.all(names.map(name => source(name + ".html")));
+// Keep the QR entry and all five HTML routes on the same cache key, including
+// when only an HTML template (e.g. the English editorial) has changed.
+const revision = digest(JSON.stringify([digest(js), digest(css), ...documents])).slice(0, 12);
+for (const [index, name] of names.entries()) {
+  const html = documents[index]
     .replace("<head>", '<head>\n    <meta name="robots" content="noindex,nofollow,noarchive" />')
     .replace(/site\.css\?v=[\w-]+/, "site.css?v=" + digest(css).slice(0, 12))
     .replace(/site\.js\?v=[\w-]+/, "site.js?v=" + digest(js).slice(0, 12))
-    .replace('href="https://www.ichingciv.org"', 'href="../ICHING_WEB/"');
+    .replace(/href="([\w-]+)\.html"/g, (link, pageName) =>
+      names.includes(pageName) ? 'href="' + pageName + '.html?v=' + revision + '"' : link);
   assert(html.includes('name="robots"') && html.includes(digest(js).slice(0, 12)));
+  assert(html.includes('href="latest-articles.html?v=' + revision + '"'));
   files.set(name + ".html", html);
 }
 await mkdir(new URL(".wrangler/", root), { recursive: true });
@@ -106,3 +114,4 @@ await mkdir(output); // A previous export must never contribute stale files.
 await mkdir(new URL("papers/", output));
 for (const [name, content] of files) await writeFile(new URL(name, output), content);
 console.log("Exported", count, "PDFs and", files.size - count, "site files to", fileURLToPath(output));
+console.log("Journal QR entry: latest-articles.html?v=" + revision + "&lang=zh");
