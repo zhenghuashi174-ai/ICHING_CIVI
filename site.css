@@ -723,18 +723,6 @@ svg {
 }
 
 /* Latest articles: one card per paper, aligned within each pair only. */
-.article-byline time {
-  white-space: nowrap;
-  color: #637385;
-}
-
-.article-byline > span {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: .85rem;
-}
-
 [data-content-page="latest-articles"] .journal-hero {
   padding: clamp(1.1rem, 2.7vw, 2.8rem) 0;
 }
