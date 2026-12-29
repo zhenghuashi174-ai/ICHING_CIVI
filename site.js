@@ -270,38 +270,67 @@ import {
     return contents;
   }
 
-  function renderFrontMatter(card, title, actions, article, articles) {
-    const { print, issueId } = article;
+  function renderFrontMatter(card, article, articles) {
+    const { print, issueId, titleZh, titleEn } = article;
     card.classList.add("front-matter", print.kind);
-    const heading = node("div", "opening-heading");
-    heading.append(title, actions);
-    card.append(heading);
     if (print.kind === "contents") {
-      card.append(renderContents(issueId, articles));
+      card.append(localized("h3", { zh: titleZh, en: titleEn }), renderContents(issueId, articles));
       return;
     }
 
-    const contents = articles.find(a => a.issueId === issueId && a.print?.kind === "contents");
-    if (contents) {
-      const jump = node("a", "contents-jump lang-zh");
-      jump.href = "#article-" + contents.slug;
-      jump.textContent = "跳至目录";
-      actions.append(jump);
-    }
-    const text = node("div", "foreword-text lang-zh");
+    // The editorial is printed in Traditional Chinese in both interface languages.
+    card.lang = "zh-Hant";
+    const title = node("h3");
+    title.textContent = titleZh;
+    const text = node("div", "foreword-text");
     for (const part of print.text.split(/\n\n+/)) {
       const paragraph = node("p");
       paragraph.textContent = part;
       text.append(paragraph);
     }
-    card.append(text);
+    card.append(title, text);
   }
+
+  // Editorial notes are separate from the authors' abstracts. Only a published
+  // card with the matching slug and no abstract can display a note.
+  const readingNotes = new Map([
+    ["leibniz-bouvet-introduction", {
+      zh: "萊布尼茨追求一套通用的符號，白晉則從《易經》卦象探究數的規律。這篇導讀串起兩人往來的三封信，並交代本刊沿用 H、I、J 編號的緣由和校訂所據的英、法文本。",
+      en: "Leibniz sought a universal system of symbols. Bouvet looked for patterns in the hexagrams of the Yijing. This introduction connects the three letters, explains their labels H, I and J, and identifies the English and French texts used to prepare this edition.",
+    }],
+    ["leibniz-to-bouvet-1701", {
+      zh: "只用 0 和 1，如何寫出所有的自然數？萊布尼茨以「1 加 1 寫作 10」為例，向白晉演示二進制的進位規則。他還談到微積分的新進展，並請白晉代尋漢字字典和中文讀本的語法分析。",
+      en: "How can two digits, 0 and 1, express every natural number? Leibniz shows Bouvet how carrying works in binary addition by writing 1 + 1 as 10. He also reports advances in calculus and asks for a Chinese dictionary and a grammatical analysis of a short Chinese text.",
+    }],
+    ["bouvet-to-leibniz-1701", {
+      zh: "白晉在北京收到萊布尼茨的數表，提議把它延伸至 63，連同 0 恰好有六十四個數。他以陰爻、陽爻的逐層組合，說明從八卦到六十四卦的排列如何與數表相應。",
+      en: "Writing from Beijing, Bouvet proposes extending Leibniz’s table to 63. Counting zero gives exactly sixty-four numbers. He shows how successive combinations of broken and unbroken lines lead from the eight trigrams to the sixty-four hexagrams and compares their order with the table.",
+    }],
+    ["leibniz-to-bouvet-1703", {
+      zh: "面對白晉寄來的伏羲卦圖，萊布尼茨逐一辨認圓圖與方圖中的卦序，解釋從哪一爻讀起，才能看出二進制數的排列。他也建議分門別類地記錄中國工匠的技藝與各行業的專門用語。",
+      en: "Reading the diagram of Fuxi that Bouvet sent him, Leibniz compares the circular and square arrangements of the hexagrams. He explains which line to read first to see the binary sequence. He also urges his correspondents to record the techniques and vocabulary of Chinese trades.",
+    }],
+    ["higher-law-introduction", {
+      zh: "法律可以約束人民，誰來約束立法者？導讀從安提戈涅違抗王命的故事談起，循著《大憲章》、科克的普通法論述與洛克的自然權利學說，梳理科溫筆下「高級法」觀念的演變。",
+      en: "If laws bind citizens, what binds lawmakers? Beginning with Antigone’s defiance of a royal decree, this guide follows Corwin’s account of higher law through Magna Carta, Edward Coke’s writings on the common law and John Locke’s theory of natural rights.",
+    }],
+    ["higher-law-background", {
+      zh: "美國革命之後，一部成文憲法何以取代國王，成為最高權威？科溫追溯自然法與普通法的歷史，分析人民制定的憲法如何限制日常立法，以及個人如何藉由司法審查援引「高級法」來維護權利。",
+      en: "How did a written constitution take the place of a king after the American Revolution? Corwin traces the history of natural law and common law to explain how a constitution enacted by the people limits legislatures and how judicial review lets individuals invoke higher law to defend their rights.",
+    }],
+  ]);
 
   function renderArticleCard(article, articles) {
     const card = document.createElement("article");
     card.className = "article-card";
     card.id = "article-" + article.slug;
     card.tabIndex = -1;
+
+    const print = article.print;
+    if (print?.kind === "foreword" || print?.kind === "contents") {
+      renderFrontMatter(card, article, articles);
+      return card;
+    }
 
     const categoryZh = article.categoryZh || article.categoryEn || "研究论文";
     const categoryEn = article.categoryEn || article.categoryZh || "Article";
@@ -316,7 +345,6 @@ import {
 
     const meta = node("div", "article-heading");
     meta.append(localized("span", { zh: categoryZh, en: categoryEn }, "article-meta"));
-    const print = article.print;
     if (print?.firstPage) {
       const range = print.firstPage + "–" + print.lastPage;
       meta.append(localized("span", { zh: "第 " + range + " 页", en: "pp. " + range }, "article-pages"));
@@ -342,10 +370,6 @@ import {
       byline.append(line);
     }
 
-    const abstract = document.createElement("p");
-    abstract.className = "article-abstract";
-    appendLangSpans(abstract, abstractZh, abstractEn);
-
     const actions = document.createElement("div");
     actions.className = "article-actions";
     actions.append(
@@ -360,14 +384,10 @@ import {
       actions.append(createPillLink("DOI 链接", "DOI Link", article.doiUrl));
     }
 
-    if (print?.kind === "foreword" || print?.kind === "contents") {
-      renderFrontMatter(card, title, actions, article, articles);
-      return card;
-    }
-
     card.append(meta, title);
     if (authorZh || authorEn || dateZh || dateEn) card.append(byline);
     if (abstractZh || abstractEn) {
+      const abstract = localized("p", { zh: abstractZh, en: abstractEn }, "article-abstract");
       abstract.id = card.id + "-abstract";
       const toggle = node("button", "abstract-toggle");
       toggle.type = "button";
@@ -388,6 +408,14 @@ import {
       });
       actions.append(toggle);
       card.append(abstract);
+    } else if (readingNotes.has(article.slug)) {
+      const note = node("p", "article-note");
+      note.append(
+        localized("strong", { zh: "内容简介", en: "Overview" }),
+        " ",
+        localized("span", readingNotes.get(article.slug)),
+      );
+      card.append(note);
     }
     card.append(actions);
     return card;

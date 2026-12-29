@@ -827,7 +827,13 @@ svg {
   text-wrap: pretty;
 }
 
-.article-card .article-abstract {
+/* An unsigned introduction can use the byline row for a wrapped title. */
+.article-card h3:has(+ .article-note) {
+  grid-row: 2 / 4;
+}
+
+.article-card .article-abstract,
+.article-card .article-note {
   grid-row: 4;
   margin: 1rem 0 0;
   padding-top: 1rem;
@@ -835,6 +841,18 @@ svg {
   color: #34475b;
   line-height: 1.7;
   text-wrap: pretty;
+}
+
+.article-note strong {
+  color: var(--accent-strong);
+  font-size: .875em;
+  letter-spacing: .045em;
+  margin-inline-end: .42em;
+  white-space: nowrap;
+}
+
+.article-note:lang(zh) {
+  line-height: 1.85;
 }
 
 .article-abstract.is-collapsed > span {
@@ -916,8 +934,7 @@ svg {
 }
 
 .article-actions button:hover,
-.contents-row:hover,
-.contents-jump:hover {
+.contents-row:hover {
   color: var(--accent-strong);
 }
 
@@ -936,14 +953,6 @@ svg {
   flex-direction: column;
   align-items: stretch;
   background: linear-gradient(#fffdf9, white 10rem);
-}
-
-.opening-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .5rem;
-  flex-wrap: wrap;
 }
 
 .article-grid .front-matter h3 {
@@ -971,23 +980,9 @@ svg {
   --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='black' stroke-width='1.65' stroke-linejoin='round'%3E%3Cpath d='M6 3h21v26H6zM3 9h6M3 16h6M3 23h6M13 9h10M13 16h10M13 23h7'/%3E%3C/svg%3E");
 }
 
-.front-matter .article-actions {
-  margin: 0;
-  align-self: center;
-}
-
-.contents-jump {
-  order: -1;
-  font-size: .86rem;
-  color: #4b6175;
-  padding-block: .7rem;
-}
-
-.contents-jump::after { content: " ↓"; }
-
 @media (max-width: 960px) {
   .article-card .article-meta { font-size: .73rem; letter-spacing: .075em; }
-  .article-card .article-byline, .article-card .article-abstract { font-size: .93rem; }
+  .article-card :is(.article-byline, .article-abstract, .article-note) { font-size: .93rem; }
   .article-pages { font-size: .8rem; }
   .article-card .article-actions { gap: .5rem; }
   .article-actions a.pill-link, .article-actions button {
@@ -1090,46 +1085,33 @@ svg {
 .contents-group:lang(en) h4 { font-size: .82rem; letter-spacing: .06em; }
 .contents-row:lang(en) { font-size: 1.1rem; line-height: 1.4; }
 
-@media (min-width: 860px) {
-  .issue-contents:lang(en) {
-    display: block;
-    columns: 2;
-    column-gap: 2.75rem;
-  }
-  .issue-contents:lang(en) .contents-group { margin-bottom: 1rem; }
-}
-
 @media (min-width: 550px) and (max-width: 1019px) {
-  .contents-title:lang(zh) {
+  .contents-title {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
   }
-  .contents-title:lang(zh) small { flex-shrink: 0; margin-top: 0; }
-  .contents-title:lang(zh) > span { text-wrap: pretty; }
-  .issue-contents:lang(zh) { gap: .9rem; }
+  .contents-title small { flex-shrink: 0; margin-top: 0; }
+  .contents-title > span { text-wrap: pretty; }
+  .issue-contents { gap: .9rem; }
 }
 
 @media (min-width: 1020px) {
-  .issue-opening:lang(zh) { grid-template-columns: minmax(0, 1.63fr) minmax(0, 1fr); }
-  .issue-opening:lang(zh) .article-card.front-matter { grid-column: auto; }
-  .contents-jump { display: none; }
-  .issue-contents:lang(zh) { flex: 1; justify-content: space-between; gap: 0; }
-   .issue-contents:lang(zh) .contents-group { display: contents; }
-   .contents-group:lang(zh) + .contents-group h4 { margin-top: 1.6rem; }
-   .contents-row:lang(zh) { font-size: 1.06rem; padding: .88rem 0; }
+  .issue-opening { grid-template-columns: minmax(0, 1.63fr) minmax(0, 1fr); }
+  .issue-opening .article-card.front-matter { grid-column: auto; }
+  .issue-contents { flex: 1; justify-content: space-between; gap: 0; }
+  .issue-contents .contents-group { display: contents; }
+  .contents-group + .contents-group h4 { margin-top: 1.6rem; }
+  .contents-row:lang(zh) { font-size: 1.06rem; padding: .88rem 0; }
+  .contents-row:lang(en) { font-size: 1rem; padding: .55rem 0; }
+  .contents-title:lang(en) > span { text-wrap: pretty; }
 }
 
 @media (max-width: 420px) {
   .article-grid .front-matter h3 { font-size: 1.18rem; gap: .4rem; }
-  .contents-jump { font-size: .8rem; }
   .contents-row { gap: .35rem; }
   .foreword-text p { line-height: 1.85; }
-}
-
-@media (max-width: 359px) {
-  .contents-jump::after, .front-matter h3::before { display: none; }
 }
 
 .submission-panel {
