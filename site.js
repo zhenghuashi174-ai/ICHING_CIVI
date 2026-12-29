@@ -340,8 +340,6 @@ import {
     const abstractEn = article.abstractEn || article.abstractZh || "";
     const authorZh = article.authorZh || article.authorEn || "";
     const authorEn = article.authorEn || article.authorZh || "";
-    const dateZh = formatArticleDate(article.publishedAt, "zh-CN");
-    const dateEn = formatArticleDate(article.publishedAt, "en-US");
 
     const meta = node("div", "article-heading");
     meta.append(localized("span", { zh: categoryZh, en: categoryEn }, "article-meta"));
@@ -352,23 +350,6 @@ import {
 
     const title = document.createElement("h3");
     appendLangSpans(title, titleZh, titleEn);
-
-    const byline = document.createElement("p");
-    byline.className = "article-byline";
-    for (const [lang, author, date] of [
-      ["zh", authorZh, dateZh],
-      ["en", authorEn, dateEn],
-    ]) {
-      const line = node("span", "lang-" + lang);
-      line.textContent = author;
-      if (date) {
-        const time = node("time");
-        time.dateTime = article.publishedAt;
-        time.textContent = date;
-        line.append(time);
-      }
-      byline.append(line);
-    }
 
     const actions = document.createElement("div");
     actions.className = "article-actions";
@@ -385,7 +366,9 @@ import {
     }
 
     card.append(meta, title);
-    if (authorZh || authorEn || dateZh || dateEn) card.append(byline);
+    if (authorZh || authorEn) {
+      card.append(localized("p", { zh: authorZh, en: authorEn }, "article-byline"));
+    }
     if (abstractZh || abstractEn) {
       const abstract = localized("p", { zh: abstractZh, en: abstractEn }, "article-abstract");
       abstract.id = card.id + "-abstract";
