@@ -1,6 +1,6 @@
 // Generated from a single public release by scripts/build-pages.mjs.
 const snapshot = {
-  "publicVersion": 16,
+  "publicVersion": 17,
   "articles": [
     {
       "slug": "inaugural-editorial",
@@ -76,15 +76,15 @@ const snapshot = {
       "pdfUrl": "/papers/knowing-fate-and-changing-fate.pdf",
       "payload": {
         "title": {
-          "zh": "“知命”与“改命”：“命理学”与《周易》取象、旨归之异同",
+          "zh": "“知命”與“改命”：“命理學”與《周易》取象、旨歸之異同",
           "en": "Knowing Fate and Changing Fate: Similarities and Differences between Chinese Astrology and the Yijing"
         },
         "author": {
-          "zh": "张文智（山东大学）",
+          "zh": "張文智（山東大學）",
           "en": "Zhang Wenzhi (Shandong University)"
         },
         "abstract": {
-          "zh": "虽然《周易》有通过占筮来帮助人们“知命”之内容，但它更注重“改命”；“四柱命理学”重在让人们“知命”，而几乎未提及“改命”之说。就如何“知命”来看，“命理学”所据乃阴阳五行学说，而《周易》中的“大衍筮法”之理论依据已上达形而上的“太极”之境。在“命理学”中，“结构之象”与“自然之象”发挥着十分重要的作用，而易含万象，故易象可以帮助人们更好地理解“结构之象”与“自然之象”；“命理学”反过来又可以帮助我们更好地理解《周易》象数之内涵。《周易》以“天人合一”为旨归，即劝导人们通过积德累善而与道合一，这样就可以改变人们的命运气数，可以弥补“命理学”在“改命”方面之不足，并为其提供本体生成论依据；而“命理学”可以更好的拓展易道之用，进一步完善“易道广大，无所不包”之特点。",
+          "zh": "雖然《周易》有通過占筮來幫助人們“知命”之內容，但它更注重“改命”；“四柱命理學”重在讓人們“知命”，而幾乎未提及“改命”之說。就如何“知命”來看，“命理學”所據乃陰陽五行學說，而《周易》中的“大衍筮法”之理論依據已上達形而上的“太極”之境。在“命理學”中，“結構之象”與“自然之象”發揮著十分重要的作用，而易含萬象，故易象可以幫助人們更好地理解“結構之象”與“自然之象”；“命理學”反過來又可以幫助我們更好地理解《周易》象數之內涵。《周易》以“天人合一”為旨歸，即勸導人們通過積德累善而與道合一，這樣就可以改變人們的命運氣數，可以彌補“命理學”在“改命”方面之不足，並為其提供本體生成論依據；而“命理學”可以更好的拓展易道之用，進一步完善“易道廣大，無所不包”之特點。",
           "en": "Although there are contents concerning “knowing fate” through divination in the Yijing, it pays more attention to “changing fate”, whereas Chinese astrology (a. k. a. pour-pillar prognostics) highlights “knowing fate” and neglects “changing fate.” For how to know one’ fate, Chinese astrology is based on yin-yang and Five-Agent theory, while the yarrow-stalk method of divination in the Yijing is grounded on the metaphysical realm of Taiji (Supreme Ultimate). In Chinse astrology, “structural images” and “natural images” play an important role, which can be well understood through the myriad images conceived in the Yijing; and former can help us better understand the image-numerology of the Yijing. The Zhouyi aims to persuade people to change fate through accumulation of virtue so as to arrive at the unity of heaven and humanity, which can make up for the deficiency in “changing fate” and supply onto-cosmological foundation for Chinese astrology; and the latter can better expand the function and manifest the feature of “encompassing everything” of the former."
         },
         "category": {
