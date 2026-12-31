@@ -1,7 +1,7 @@
 import {
   createContentController,
   bindRefreshEvents,
-} from "./issue-84b7285cf4d7.js";
+} from "./issue-676ef1babc45.js";
 
 (function () {
   const body = document.body;
