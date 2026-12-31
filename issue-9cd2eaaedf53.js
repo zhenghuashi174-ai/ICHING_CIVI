@@ -1,6 +1,6 @@
 // Generated from a single public release by scripts/build-pages.mjs.
 const snapshot = {
-  "publicVersion": 17,
+  "publicVersion": 20,
   "articles": [
     {
       "slug": "inaugural-editorial",
@@ -410,8 +410,8 @@ const snapshot = {
           "en": ""
         },
         "category": {
-          "zh": "书信 H",
-          "en": "Letter H"
+          "zh": "书信",
+          "en": "Letter"
         },
         "publishedAt": null,
         "doiUrl": "",
@@ -456,8 +456,8 @@ const snapshot = {
           "en": ""
         },
         "category": {
-          "zh": "书信 I",
-          "en": "Letter I"
+          "zh": "书信",
+          "en": "Letter"
         },
         "publishedAt": null,
         "doiUrl": "",
@@ -502,8 +502,8 @@ const snapshot = {
           "en": ""
         },
         "category": {
-          "zh": "书信 J",
-          "en": "Letter J"
+          "zh": "书信",
+          "en": "Letter"
         },
         "publishedAt": null,
         "doiUrl": "",
