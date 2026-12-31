@@ -1,6 +1,6 @@
 // Generated from a single public release by scripts/build-pages.mjs.
 const snapshot = {
-  "publicVersion": 21,
+  "publicVersion": 22,
   "articles": [
     {
       "slug": "inaugural-editorial",
@@ -194,7 +194,7 @@ const snapshot = {
             "en": "FAMILY AND CIVILIZATION"
           },
           "tocTitle": {
-            "zh": "乾坤天道生生易，男女鹹恆亹亹心——《周易》婚姻家庭觀及其影響綜論",
+            "zh": "乾坤天道生生易，男女咸恆亹亹心——《周易》婚姻家庭觀及其影響綜論",
             "en": "The Creative Way of Heaven in Qian and Kun, the Ever-Generating Change; the Enduring Affection between Man and Woman in Xian and Heng: A Comprehensive Study of the Zhouyi's Views on Marriage and Family and Their Influence"
           },
           "tocAuthor": {
@@ -241,7 +241,7 @@ const snapshot = {
           },
           "tocTitle": {
             "zh": "政治儒學錯在哪裡？",
-            "en": "The Perils of the Rise of Political Confucianism"
+            "en": "The Perilous Rise of Political Confucianism"
           },
           "tocAuthor": {
             "zh": "張千帆",
